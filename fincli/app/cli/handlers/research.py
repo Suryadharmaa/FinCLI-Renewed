@@ -24,6 +24,7 @@ from fincli.app.cli.handlers.common import (
     _format_macro_dashboard,
     _format_macro_indicator,
     _format_market_overview,
+    _format_mentions,
     _format_multi_timeframe,
     _format_news_desk,
     _format_scan_results,
@@ -47,6 +48,7 @@ from fincli.app.modules.economic_calendar import (
 from fincli.app.modules.exporter import export_rows
 from fincli.app.modules.reports import write_market_report
 from fincli.app.modules.scanner import scan_symbols
+from fincli.app.providers.assetfeed_provider import ASSET_CLASSES
 from fincli.app.providers.market.base import (
     Quote,
 )
@@ -112,6 +114,16 @@ class ResearchCommands:
                 Panel(f"Research export complete: {written}", title="Research Export", border_style="green")
             )
         return CommandResult(format_research_brief(brief))
+
+    def _mentions(self, args: list[str]) -> CommandResult:
+        usage = f"Format: /mentions <identifier> [{'|'.join(ASSET_CLASSES)}]"
+        if not 1 <= len(args) <= 2:
+            raise CommandError(usage)
+        asset_class = args[1].lower() if len(args) == 2 else "stock"
+        if asset_class not in ASSET_CLASSES:
+            raise CommandError(usage)
+        report = self._run_async(self._assetfeed.daily(args[0], asset_class))
+        return CommandResult(_format_mentions(report))
 
     def _macro(self, args: list[str]) -> CommandResult:
         query = " ".join(args).strip()

@@ -185,6 +185,7 @@ def _smoke_commands(router: CommandRouter, export_dir: Path) -> dict[str, str]:
         # Research / Macro
         "/research": "/research AAPL",
         "/macro": "/macro Indonesia",
+        "/mentions": "/mentions AAPL",
         # Profile
         "/profile": "/profile",
         "/profile set": '/profile set "Smoke User" 500 USD 1:100 2',

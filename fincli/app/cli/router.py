@@ -210,6 +210,7 @@ from fincli.app.modules.watchlist import WatchlistService
 from fincli.app.plugins.loader import PluginLoader, PluginManifest
 from fincli.app.providers.ai.base import AIRequest, AIResponse
 from fincli.app.providers.ai.manager import AIProviderManager
+from fincli.app.providers.assetfeed_provider import AssetFeedProvider
 from fincli.app.providers.market.base import (
     FundamentalSnapshot,
     NewsItem,
@@ -308,6 +309,7 @@ class CommandRouter(
         self.ai_cache = AICache(self.db)
         self.web_research = WebResearchService()
         self.macro_data = MacroDataService()
+        self._assetfeed = AssetFeedProvider()
         self.agent_registry = AgentRegistry()
         self.connector_catalog = ConnectorCatalog()
         self.news_connector_catalog = NewsConnectorCatalog()
@@ -414,6 +416,8 @@ class CommandRouter(
                 return self._research(args)
             if root == "/macro":
                 return self._macro(args)
+            if root == "/mentions":
+                return self._mentions(args)
             if root in {"/cpi", "/nfp", "/gdp", "/inflation", "/unemployment"}:
                 return self._macro_indicator(root[1:], args)
             if root == "/fed" and args and args[0].lower() == "funds":
