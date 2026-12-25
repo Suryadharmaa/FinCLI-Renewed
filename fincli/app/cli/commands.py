@@ -38,6 +38,7 @@ COMMANDS: tuple[CommandSpec, ...] = (
     CommandSpec("/symbol resolve", "Normalize symbol per provider.", "/symbol resolve XAUUSD --asset commodity", "Market"),
     CommandSpec("/research", "Research Engine v3: snapshot/deep/report with sources, sector/macro/news blending, and export.", "/research AAPL --deep", "Research"),
     CommandSpec("/macro", "Macro fallback dashboard and connector-ready context.", "/macro Indonesia", "Research"),
+    CommandSpec("/mentions", "Daily mention counts and sentiment for one asset (AssetFeed key).", "/mentions AAPL", "Research"),
     CommandSpec("/profile", "Show profile and gameplay risk settings.", "/profile", "Profile"),
     CommandSpec("/profile set", "Save gameplay profile.", '/profile set "Budi" 350 USD 1:100 1.5', "Profile"),
     CommandSpec("/doctor", "Check config, provider, database, and core command health.", "/doctor", "System"),

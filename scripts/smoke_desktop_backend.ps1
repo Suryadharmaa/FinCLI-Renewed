@@ -50,8 +50,8 @@ try {
     $workspace = Invoke-WebRequest -Uri ("http://127.0.0.1:{0}/workspace.js" -f $port) -UseBasicParsing
     $layouts = Invoke-RestMethod -Uri ("http://127.0.0.1:{0}/api/workspace/layouts" -f $port) -Headers $headers
     if ($workspace.StatusCode -ne 200 -or $workspace.Content -notmatch "renderCockpit" -or $null -eq $layouts.layouts) { throw "Packaged v3 workspace is incomplete." }
-    if ($capabilities.command_count -ne 167) { throw "Desktop capability count mismatch: $($capabilities.command_count)" }
-    if ($help.kind -ne "help" -or $help.tables[0].rows.Count -ne 167) { throw "Packaged /help response is incomplete." }
+    if ($capabilities.command_count -ne 168) { throw "Desktop capability count mismatch: $($capabilities.command_count)" }
+    if ($help.kind -ne "help" -or $help.tables[0].rows.Count -ne 168) { throw "Packaged /help response is incomplete." }
     if ($timer.ElapsedMilliseconds -gt 3000) { throw "Packaged /help exceeded 3 seconds: $($timer.ElapsedMilliseconds)ms" }
     if (-not $security.ok) { throw "Packaged /security scan failed." }
     if ($securityTimer.ElapsedMilliseconds -gt 3000) { throw "Packaged /security scan exceeded 3 seconds: $($securityTimer.ElapsedMilliseconds)ms" }

@@ -63,6 +63,7 @@ if TYPE_CHECKING:
     from fincli.app.modules.user_profile import UserProfile
     from fincli.app.plugins.loader import PluginManifest
     from fincli.app.providers.ai.base import AIRequest, AIResponse
+    from fincli.app.providers.assetfeed_provider import AttentionReport
     from fincli.app.providers.market.base import (
         FundamentalSnapshot,
         NewsItem,
@@ -1709,6 +1710,39 @@ def _market_provider_secret_keys(provider: str) -> tuple[str, ...]:
     }.get(provider.lower(), ())
 
 
+def _format_mentions(report: AttentionReport) -> Table:
+    table = Table(title=f"Daily mentions and sentiment: {report.name} ({report.identifier}, {report.asset_class})", expand=True)
+    table.add_column("Date (UTC)", no_wrap=True)
+    table.add_column("Day", no_wrap=True)
+    table.add_column("Mentions", justify="right")
+    table.add_column("Sentiment 0-100", justify="right")
+    for day in report.days:
+        table.add_row(
+            day.date,
+            _weekday(day.date),
+            "-" if day.mentions is None else f"{day.mentions:,}",
+            "-" if day.sentiment is None else f"{day.sentiment:g}",
+        )
+    lines = [
+        f"Latest day returned: {report.days[-1].date}. Newer days may not be available yet."
+        if report.days
+        else "No days returned.",
+        "Sentiment: 0 is very bearish, 100 is very bullish. \"-\" means no value for that day, not zero.",
+    ]
+    if report.sentiment_note:
+        lines.append(f"Sentiment unavailable: {report.sentiment_note}")
+    lines.append("Source: AssetFeed.")
+    table.caption = "\n".join(lines)
+    return table
+
+
+def _weekday(iso_date: str) -> str:
+    try:
+        return date.fromisoformat(iso_date).strftime("%a")
+    except ValueError:
+        return "-"
+
+
 def _format_macro_dashboard(query: str, rows: list[MacroIndicator]) -> Table:
     table = Table(title=f"Macro Dashboard: {query.title()}", expand=True)
     table.add_column("Indicator", style="cyan", no_wrap=True)
@@ -2640,6 +2674,7 @@ def _router_roots() -> set[str]:
         "/history",
         "/journal",
         "/macro",
+        "/mentions",
         "/market",
         "/mtf",
         "/news",

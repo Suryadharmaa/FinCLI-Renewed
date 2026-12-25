@@ -2,6 +2,7 @@
 
 from datetime import UTC, datetime
 
+from fincli.app.providers.assetfeed_provider import AttentionReport, DailyAttention
 from fincli.app.providers.market.base import Quote
 from fincli.app.providers.market.yfinance_provider import YahooTable, YFinanceProvider
 from fincli.app.workspace.company import ratios
@@ -42,6 +43,11 @@ def configure_smoke(router, monkeypatch):
         )
 
     monkeypatch.setattr(YFinanceProvider, "yahoo_table", yahoo)
+
+    async def daily(identifier, asset_class="stock"):
+        return AttentionReport(identifier, asset_class, "Offline fixture", (DailyAttention("2026-01-05", 12, 50),))
+
+    monkeypatch.setattr(router._assetfeed, "daily", daily)
 
 
 def workspace_smoke_commands(router, directory):

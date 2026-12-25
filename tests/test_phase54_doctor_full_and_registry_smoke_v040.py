@@ -172,6 +172,7 @@ def _smoke_commands(router: CommandRouter, export_dir: Path) -> dict[str, str]:
         "/symbol resolve": "/symbol resolve XAUUSD --asset commodity",
         "/research": "/research AAPL",
         "/macro": "/macro Indonesia",
+        "/mentions": "/mentions AAPL",
         "/profile": "/profile",
         "/profile set": '/profile set "Smoke User" 500 USD 1:100 2',
         "/doctor": "/doctor full",

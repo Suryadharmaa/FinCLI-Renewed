@@ -50,6 +50,22 @@ Macro dashboard with fallback and connector-ready context.
 /macro United States
 ```
 
+### /mentions
+
+Daily mention counts and sentiment for one asset, from [AssetFeed](https://assetfeed.com/market-data/api?utm_source=github&utm_medium=pr&utm_campaign=integrations&utm_content=FinCLI-Renewed). It does not touch quotes, fundamentals or orders.
+
+```
+/mentions AAPL
+/mentions SPY etf
+/mentions bitcoin crypto
+/mentions EUR-USD forex
+/mentions gold commodity
+```
+
+The asset class is `stock` (default), `etf`, `crypto`, `forex` or `commodity`. Coins and commodities are identified by name slug (`bitcoin`), not by ticker (`BTC`).
+
+Set `ASSETFEED_API_KEY` in your environment or `.env` with your own AssetFeed key. The command shows the last 7 days. If your key includes a longer history, set `ASSETFEED_DAYS` to 14, 30, 90, 180 or 365. The data is delayed, so the newest row can be a couple of days old. Sentiment runs from 0 (very bearish) to 100 (very bullish); `-` means there is no value for that day, which is not the same as zero. An answer is reused for one hour.
+
 ### Hidden Macro Aliases
 
 Direct access to specific macro indicators via AlphaVantage. These are hidden from `/help` but available as shortcuts.
@@ -746,7 +762,7 @@ The profile is used by `/analyze` for SL/TP and risk-context wording, and by `/p
 | Group | Commands |
 |-------|----------|
 | General | `/help`, `/dashboard`, `/clear`, `/exit`, `/config`, `/setup` |
-| Research | `/research`, `/macro`, `/cpi`, `/nfp`, `/gdp`, `/fed funds`, `/inflation`, `/unemployment` |
+| Research | `/research`, `/mentions`, `/macro`, `/cpi`, `/nfp`, `/gdp`, `/fed funds`, `/inflation`, `/unemployment` |
 | Market | `/market`, `/quote`, `/news`, `/funda`, `/yahoo`, `/calendar`, `/scan`, `/symbol` |
 | Analysis | `/technical`, `/structure`, `/mtf`, `/analyze`, `/backtest` |
 | AI | `/ai`, `/ai_model`, `/agent` |
